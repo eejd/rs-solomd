@@ -80,7 +80,7 @@ test('keywords surface a fence the user cannot name', () => {
 
 test('every word a row shows is also a word that finds it', () => {
   // Hints and aliases are the only searchable text a user can see, so a hint
-  // that does not match is a dead end ("whiteboard" used to find nothing).
+  // that does not match is a dead end.
   for (const lang of FENCE_LANGUAGES) {
     const words = [
       ...lang.aliases,

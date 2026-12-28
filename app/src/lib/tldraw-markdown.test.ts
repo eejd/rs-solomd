@@ -151,4 +151,19 @@ describe('static rendering of freehand strokes', () => {
       expect(renderTldrawSnapshotSvg(snapshot)).toContain('M 120.0 120.0 L 130.0 117.5');
     });
   }
+
+  it('draws a single-point stroke as a dot', () => {
+    const snapshot = JSON.stringify({
+      store: {
+        'shape:a': {
+          typeName: 'shape',
+          type: 'draw',
+          x: 100,
+          y: 100,
+          props: { segments: [{ type: 'free', points: [{ x: 1, y: 2 }] }] },
+        },
+      },
+    });
+    expect(renderTldrawSnapshotSvg(snapshot)).toContain('M 101.0 102.0 L 101.0 102.0');
+  });
 });

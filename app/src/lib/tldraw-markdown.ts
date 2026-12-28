@@ -499,6 +499,8 @@ export function renderTldrawSnapshotSvg(snapshot: string): string {
           dParts.push(`${idx === 0 ? 'M' : 'L'} ${(x + pt.x).toFixed(1)} ${(y + pt.y).toFixed(1)}`);
         });
       }
+      // A single click stores one point; a zero-length line draws it as a dot.
+      if (dParts.length === 1) dParts.push(`L${dParts[0].slice(1)}`);
       if (dParts.length >= 2) {
         body.push(
           `<path d="${dParts.join(' ')}" fill="none" stroke="${stroke}" stroke-width="${sw}"${dash} stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`,

@@ -7,9 +7,8 @@ import { codeLanguages } from './code-languages.ts';
  *
  * Three groups, in the order the user sees them before typing anything:
  *
- *  1. `SPECIAL_FENCES` — fences SoloMD renders itself (mermaid, tldraw,
- *     plantuml). Nobody guesses that `tldraw` is what opens a whiteboard, so
- *     they go first.
+ *  1. `SPECIAL_FENCES` — fences SoloMD renders itself (mermaid,
+ *     plantuml). They go first.
  *  2. The code-editor languages, *derived* from `codeLanguages` rather than
  *     copied, so the picker can never offer something the editor fails to
  *     highlight.
@@ -36,7 +35,7 @@ export interface FenceLanguage {
 }
 
 // Every word a row shows as its hint is searchable too — the test below holds
-// that line, because "whiteboard" that cannot find tldraw is worse than no
+// that line, because a hint that cannot find its own row is worse than no
 // hint at all.
 const SPECIAL_FENCES: FenceLanguage[] = [
   {
@@ -142,7 +141,7 @@ function scoreLanguage(lang: FenceLanguage, query: string): number {
     if (k.includes(query)) return 300;
   }
 
-  // Last resort, so half-remembered words still land: "tldr" → tldraw.
+  // Last resort, so half-remembered words still land: "mrmd" → mermaid.
   return isSubsequence(query, name) ? 100 : 0;
 }
 
@@ -176,7 +175,7 @@ export interface FenceOpener {
 /** An unterminated fence opener at the very end of `before`, if there is one.
  *
  *  Backticks only: SoloMD's live blocks (`cm-live-blocks.ts`) and the
- *  mermaid/tldraw renderers all key off ``` fences, so offering a language for
+ *  mermaid renderers all key off ``` fences, so offering a language for
  *  a ~~~ fence would promise diagrams that never appear. */
 const FENCE_OPENER_RE = /(?:^|\n)[ \t]*(`{3,})([A-Za-z0-9_+.#-]*)$/;
 
