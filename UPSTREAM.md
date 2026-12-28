@@ -6,4 +6,5 @@ upstream release tag `v5.8.1` plus the MacPorts-only changes below, tagged `v5.8
 | Change | Source | For upstream |
 |---|---|---|
 | Disable in-app updates (MacPorts owns upgrades) | ours | no |
+| Usage telemetry off by default | ours | no |
 | Install as "SoloMD (eejd)" with its own identifier, config and keychain entries | ours | no |

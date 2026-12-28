@@ -1185,7 +1185,7 @@ function defaults(): Settings {
     plantumlServer: 'https://www.plantuml.com/plantuml',
     limitEditorWidth: true,
     customCssPath: '',
-    telemetryEnabled: true,
+    telemetryEnabled: false,
     telemetryNoticeAck: false,
     restoreSession: true,
     perWorkspaceTabs: true,
