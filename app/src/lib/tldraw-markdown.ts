@@ -285,6 +285,50 @@ function extractTldrawRichText(props: Record<string, unknown>): string {
   return lines.join('\n').trim();
 }
 
+/** IEEE 754 half precision, little endian. */
+function halfFloat(view: DataView, offset: number): number {
+  const bits = view.getUint16(offset, true);
+  const sign = bits & 0x8000 ? -1 : 1;
+  const exponent = (bits >> 10) & 0x1f;
+  const fraction = bits & 0x3ff;
+  if (exponent === 0) return sign * fraction * 2 ** -24;
+  if (exponent === 0x1f) return fraction ? NaN : sign * Infinity;
+  return sign * (1 + fraction / 1024) * 2 ** (exponent - 15);
+}
+
+/**
+ * Points of one draw or highlight segment, scaled by the shape. Current boards
+ * store a base64 `path`: the first point as three float32, then one float16
+ * (dx, dy, dz) triple per point. Older boards store a `points` array.
+ */
+function segmentPoints(segment: unknown, scaleX: number, scaleY: number): Array<{ x: number; y: number }> {
+  const seg = (segment ?? {}) as { path?: unknown; points?: Array<{ x?: number; y?: number }> };
+  const points: Array<{ x: number; y: number }> = [];
+  if (typeof seg.path === 'string') {
+    let binary = '';
+    try {
+      binary = atob(seg.path);
+    } catch {
+      return points;
+    }
+    if (binary.length < 12) return points;
+    const view = new DataView(Uint8Array.from(binary, (c) => c.charCodeAt(0)).buffer);
+    let x = view.getFloat32(0, true);
+    let y = view.getFloat32(4, true);
+    points.push({ x: x * scaleX, y: y * scaleY });
+    for (let offset = 12; offset + 6 <= binary.length; offset += 6) {
+      x += halfFloat(view, offset);
+      y += halfFloat(view, offset + 2);
+      points.push({ x: x * scaleX, y: y * scaleY });
+    }
+    return points;
+  }
+  for (const p of seg.points ?? []) {
+    if (typeof p?.x === 'number' && typeof p?.y === 'number') points.push({ x: p.x * scaleX, y: p.y * scaleY });
+  }
+  return points;
+}
+
 /**
  * Pure-TS static SVG renderer for a serialized TLStoreSnapshot JSON (#870).
  * Used in DOM-less environments (Node unit tests / SSR) and as an instant
@@ -336,14 +380,12 @@ export function renderTldrawSnapshotSvg(snapshot: string): string {
       const start = (props.start && typeof props.start === 'object' ? props.start : {}) as Record<string, number>;
       const end = (props.end && typeof props.end === 'object' ? props.end : {}) as Record<string, number>;
       expandBounds(x + (start.x || 0), y + (start.y || 0), (end.x || 80) - (start.x || 0), (end.y || 0) - (start.y || 0));
-    } else if (type === 'draw' && Array.isArray(props.segments)) {
+    } else if ((type === 'draw' || type === 'highlight') && Array.isArray(props.segments)) {
       let drew = false;
-      for (const seg of props.segments as Array<{ points?: Array<{ x?: number; y?: number }> }>) {
-        for (const pt of seg?.points || []) {
-          if (typeof pt?.x === 'number' && typeof pt?.y === 'number') {
-            expandBounds(x + pt.x, y + pt.y, 1, 1);
-            drew = true;
-          }
+      for (const seg of props.segments) {
+        for (const pt of segmentPoints(seg, Number(props.scaleX ?? 1), Number(props.scaleY ?? 1))) {
+          expandBounds(x + pt.x, y + pt.y, 1, 1);
+          drew = true;
         }
       }
       if (!drew) expandBounds(x, y, 80, 40);
@@ -450,14 +492,15 @@ export function renderTldrawSnapshotSvg(snapshot: string): string {
           `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}" text-anchor="middle" fill="${stroke}" font-size="14" font-family="system-ui, sans-serif" opacity="${op}">${escapeSvgXml(label)}</text>`,
         );
       }
-    } else if (type === 'draw' && Array.isArray(props.segments)) {
+    } else if ((type === 'draw' || type === 'highlight') && Array.isArray(props.segments)) {
       const dParts: string[] = [];
-      for (const seg of props.segments as Array<{ points?: Array<{ x?: number; y?: number }> }>) {
-        const pts = (seg?.points || []).filter((p) => typeof p?.x === 'number' && typeof p?.y === 'number');
-        pts.forEach((pt, idx) => {
-          dParts.push(`${idx === 0 ? 'M' : 'L'} ${(x + (pt.x ?? 0)).toFixed(1)} ${(y + (pt.y ?? 0)).toFixed(1)}`);
+      for (const seg of props.segments) {
+        segmentPoints(seg, Number(props.scaleX ?? 1), Number(props.scaleY ?? 1)).forEach((pt, idx) => {
+          dParts.push(`${idx === 0 ? 'M' : 'L'} ${(x + pt.x).toFixed(1)} ${(y + pt.y).toFixed(1)}`);
         });
       }
+      // A single click stores one point; a zero-length line draws it as a dot.
+      if (dParts.length === 1) dParts.push(`L${dParts[0].slice(1)}`);
       if (dParts.length >= 2) {
         body.push(
           `<path d="${dParts.join(' ')}" fill="none" stroke="${stroke}" stroke-width="${sw}"${dash} stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`,

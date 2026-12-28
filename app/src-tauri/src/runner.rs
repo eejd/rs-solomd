@@ -222,7 +222,7 @@ fn read_saved_language() -> String {
 
 fn dirs_path() -> std::path::PathBuf {
     let mut p = dirs_home().unwrap_or_else(std::env::temp_dir);
-    p.push(".solomd-language");
+    p.push(".solomd-eejd-language");
     p
 }
 
@@ -240,7 +240,7 @@ fn save_language_preference(lang: String) -> Result<(), String> {
 
 fn window_restore_mode_path() -> std::path::PathBuf {
     let mut p = dirs_home().unwrap_or_else(std::env::temp_dir);
-    p.push(".solomd-window-restore");
+    p.push(".solomd-eejd-window-restore");
     p
 }
 

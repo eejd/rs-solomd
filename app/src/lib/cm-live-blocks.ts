@@ -544,6 +544,7 @@ import {
   TLDRAW_DEFAULT_HEIGHT,
   type BoardThemeTokens,
 } from './tldraw-board';
+import { WHITEBOARD_EDITING } from './tldraw-runtime';
 import { applyFormat, applyHighlightColor, applyTextColor, type FormatKind } from './md-format';
 import {
   isEmptyClipboardEvent,
@@ -4071,7 +4072,7 @@ class TldrawWidget extends WidgetType {
     });
 
     toolbar.append(editBtn, fullBtn);
-    card.appendChild(toolbar);
+    if (WHITEBOARD_EDITING) card.appendChild(toolbar);
 
     const surface = document.createElement('div');
     surface.className = 'cm-tldraw-surface cm-tldraw-surface--preview';
@@ -4144,7 +4145,7 @@ class TldrawWidget extends WidgetType {
           } else {
             const empty = document.createElement('div');
             empty.className = 'cm-tldraw-loading';
-            empty.textContent = isZh ? '空白画板 — 双击或点击「编辑白板」开始绘制' : 'Empty whiteboard — double-click or click Edit to draw';
+            empty.textContent = isZh ? '空白画板' : 'Empty whiteboard';
             surface.appendChild(empty);
           }
           scheduleMeasure();
@@ -4154,13 +4155,13 @@ class TldrawWidget extends WidgetType {
           surface.innerHTML = '';
           const fallback = document.createElement('div');
           fallback.className = 'cm-tldraw-loading';
-          fallback.textContent = isZh ? '点击「编辑白板」开始绘制' : 'Click Edit to open whiteboard';
+          fallback.textContent = isZh ? '空白画板' : 'Empty whiteboard';
           surface.appendChild(fallback);
         });
     };
 
     const enterEditMode = () => {
-      if (editing || destroyed) return;
+      if (!WHITEBOARD_EDITING || editing || destroyed) return;
       editing = true;
       activeEditingBoards.add(boardId);
       window.addEventListener('keydown', onEditEscape, true);
@@ -4260,7 +4261,7 @@ class TldrawWidget extends WidgetType {
         onCopy: () => {
           if (svg) void copyDiagramSvgToClipboard(svg, isZh);
         },
-        onEdit: () => enterEditMode(),
+        ...(WHITEBOARD_EDITING ? { onEdit: () => enterEditMode() } : {}),
       });
     });
 

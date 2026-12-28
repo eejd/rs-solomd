@@ -104,7 +104,7 @@ async function showInstall() {
 
 const claudeConfigJson = computed(() => {
   // Build the exact JSON we'd want the user to drop into their config.
-  // We always emit the `solomd-vault` server key with the bundled binary
+  // We always emit the `solomd-eejd-vault` server key with the bundled binary
   // path + the user's currently-open workspace folder. If either is
   // missing (no workspace, dev build) we fall back to a sensible
   // placeholder + comment.
@@ -113,7 +113,7 @@ const claudeConfigJson = computed(() => {
 
   const config = {
     mcpServers: {
-      'solomd-vault': {
+      'solomd-eejd-vault': {
         command,
         args: ['--workspace', ws],
       },

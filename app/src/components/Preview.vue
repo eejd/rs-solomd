@@ -617,7 +617,7 @@ async function processWhiteboards() {
   if (!host.value) return;
   const blocks = host.value.querySelectorAll('pre > code.language-tldraw');
   if (blocks.length === 0) return;
-  const { boardToSvg } = await import('../lib/tldraw-runtime');
+  const { boardToSvg, WHITEBOARD_EDITING } = await import('../lib/tldraw-runtime');
   // Parse the source fences once so each preview block can recover its stable
   // boardId/snapshot for the click-to-fullscreen affordance. markdown-it drops
   // the fence attributes (id/height), so we match preview blocks to source
@@ -663,10 +663,10 @@ async function processWhiteboards() {
           onCopy: () => {
             if (svg) void copyDiagramSvgToClipboard(svg, isZh);
           },
-          ...(fence && props.tabId ? { onEdit: openFull } : {}),
+          ...(WHITEBOARD_EDITING && fence && props.tabId ? { onEdit: openFull } : {}),
         });
       });
-      if (!fence || !props.tabId) return;
+      if (!WHITEBOARD_EDITING || !fence || !props.tabId) return;
       wrap.classList.add('whiteboard-block--clickable');
       wrap.setAttribute('role', 'button');
       wrap.setAttribute('tabindex', '0');

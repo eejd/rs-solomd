@@ -43,7 +43,7 @@ use tauri::{AppHandle, Manager};
 
 use super::crypto;
 
-const KEYRING_SERVICE: &str = "solomd";
+const KEYRING_SERVICE: &str = "solomd-eejd";
 const KEY_STORE_FILE: &str = "solomd-ai-keys.json";
 const KEY_SECRET_FILE: &str = "solomd-ai-keys.key";
 /// AAD for the encrypted-file fallback. Binds each value to the keystore so
@@ -129,24 +129,24 @@ fn current_config_dir() -> Option<PathBuf> {
         // Android runtime exports, then a stable in-app-data subfolder.
         std::env::var("HOME")
             .ok()
-            .map(|h| PathBuf::from(h).join("solomd"))
+            .map(|h| PathBuf::from(h).join("solomd-eejd"))
     } else if cfg!(target_os = "macos") {
         std::env::var("HOME").ok().map(|h| {
             PathBuf::from(h)
                 .join("Library")
                 .join("Application Support")
-                .join("solomd")
+                .join("solomd-eejd")
         })
     } else if cfg!(target_os = "windows") {
         std::env::var("APPDATA")
             .ok()
-            .map(|h| PathBuf::from(h).join("solomd"))
+            .map(|h| PathBuf::from(h).join("solomd-eejd"))
     } else {
         std::env::var("XDG_CONFIG_HOME")
             .ok()
             .map(PathBuf::from)
             .or_else(|| std::env::var("HOME").ok().map(|h| PathBuf::from(h).join(".config")))
-            .map(|p| p.join("solomd"))
+            .map(|p| p.join("solomd-eejd"))
     }
 }
 

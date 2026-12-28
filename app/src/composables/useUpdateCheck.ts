@@ -215,7 +215,7 @@ export function useUpdateCheck() {
         await runDirectUpdateInstall(r.latest);
       } else {
         appendLocalLog('检查更新完成：当前已是最新版本');
-        toasts.info(t('settings.upToDate'));
+        toasts.info('Installed by MacPorts. Update with: sudo port upgrade', 8000);
       }
     } catch (e) {
       appendLocalLog(`检查更新异常：${String(e)}`);

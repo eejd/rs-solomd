@@ -53,7 +53,6 @@ import { useAutoCommit } from './composables/useAutoCommit';
 import { useGithubSync } from './composables/useGithubSync';
 import { useSessionRestore } from './composables/useSessionRestore';
 import SessionRestoreDialog from './components/SessionRestoreDialog.vue';
-import WhiteboardOverlay from './components/WhiteboardOverlay.vue';
 import ExcalidrawOverlay from './components/ExcalidrawOverlay.vue';
 import MindmapEditorOverlay from './components/MindmapEditorOverlay.vue';
 import CreateTypeDialog from './components/CreateTypeDialog.vue';
@@ -3658,7 +3657,6 @@ watchEffect(() => { void settings.aiEnabled; void settings.aiProvider; refreshAi
     <!-- v4.6 F5 — saved-view create/edit modal (self-mounts via window events). -->
     <ViewEditorDialog />
     <TemplatePickerDialog />
-    <WhiteboardOverlay />
     <ExcalidrawOverlay />
     <MindmapEditorOverlay />
     <CreateTypeDialog :open="createTypeRequested" @close="createTypeRequested = false" />

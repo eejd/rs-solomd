@@ -5020,6 +5020,11 @@ pub async fn download_and_install_update(
     use std::sync::atomic::Ordering;
     use tauri::Emitter;
 
+    // MacPorts owns upgrades: never download an installer.
+    if cfg!(target_os = "macos") {
+        return Err("Installed by MacPorts. Update with: sudo port upgrade".to_string());
+    }
+
     UPDATE_CANCELLED.store(false, Ordering::SeqCst);
 
     let clean_ver = version.trim().trim_start_matches('v').to_string();

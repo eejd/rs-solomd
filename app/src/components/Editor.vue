@@ -1800,7 +1800,7 @@ async function processPlainLiveRenderedBlocks(onlyBlockIndex?: number) {
     syncPlainRenderedSearchMarks(false);
     return;
   }
-  const { boardToSvg } = await import('../lib/tldraw-runtime');
+  const { boardToSvg, WHITEBOARD_EDITING } = await import('../lib/tldraw-runtime');
   const fences = findTldrawFences(plainText.value || '');
   const theme = {
     colorScheme: (themeFamily(settings.theme) === 'dark' ? 'dark' : 'light') as 'dark' | 'light',
@@ -1851,10 +1851,10 @@ async function processPlainLiveRenderedBlocks(onlyBlockIndex?: number) {
             onCopy: () => {
               if (svgEl) void copyDiagramSvgToClipboard(svgEl, isZhWb);
             },
-            ...(fence?.boardId ? { onEdit: openFull } : {}),
+            ...(WHITEBOARD_EDITING && fence?.boardId ? { onEdit: openFull } : {}),
           });
         });
-        if (fence?.boardId) {
+        if (WHITEBOARD_EDITING && fence?.boardId) {
           wrap.classList.add('plain-whiteboard-block--clickable');
           wrap.setAttribute('role', 'button');
           wrap.setAttribute('tabindex', '0');
