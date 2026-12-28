@@ -47,7 +47,7 @@ use git2::{AutotagOption, FetchOptions, PushOptions, Repository, Signature};
 use once_cell::sync::Lazy;
 use serde::{Deserialize, Serialize};
 
-const KEYRING_SERVICE: &str = "solomd-github";
+const KEYRING_SERVICE: &str = "solomd-eejd-github";
 const KEYRING_USER: &str = "personal-access-token";
 const SYNC_CONFIG_FILE: &str = ".solomd/sync.json";
 const GITHUB_API: &str = "https://api.github.com";
@@ -94,7 +94,7 @@ fn user_home_dir() -> Option<std::path::PathBuf> {
 }
 
 fn token_marker_path() -> Option<std::path::PathBuf> {
-    user_home_dir().map(|h| h.join(".solomd").join("github-token-set"))
+    user_home_dir().map(|h| h.join(".solomd-eejd").join("github-token-set"))
 }
 
 fn write_token_marker() {
@@ -193,7 +193,7 @@ pub fn github_has_token() -> Result<bool, String> {
 // so users can keep different PATs for GitHub and Gitea.
 // ---------------------------------------------------------------------------
 
-const KEYRING_SERVICE_GITEA: &str = "solomd-gitea";
+const KEYRING_SERVICE_GITEA: &str = "solomd-eejd-gitea";
 
 static GITEA_TOKEN_CACHE: Lazy<Mutex<Option<String>>> = Lazy::new(|| Mutex::new(None));
 
@@ -202,7 +202,7 @@ fn gitea_keyring_entry() -> Result<keyring::Entry, String> {
 }
 
 fn gitea_token_marker_path() -> Option<std::path::PathBuf> {
-    user_home_dir().map(|h| h.join(".solomd").join("gitea-token-set"))
+    user_home_dir().map(|h| h.join(".solomd-eejd").join("gitea-token-set"))
 }
 
 fn gitea_write_token_marker() {
@@ -293,7 +293,7 @@ pub fn gitea_has_token() -> Result<bool, String> {
 // #602 — Gitee (码云, gitee.com) token storage & OpenAPI v5 integration
 // ---------------------------------------------------------------------------
 
-const KEYRING_SERVICE_GITEE: &str = "solomd-gitee";
+const KEYRING_SERVICE_GITEE: &str = "solomd-eejd-gitee";
 const GITEE_API: &str = "https://gitee.com/api/v5";
 
 static GITEE_TOKEN_CACHE: Lazy<Mutex<Option<String>>> = Lazy::new(|| Mutex::new(None));
@@ -303,7 +303,7 @@ fn gitee_keyring_entry() -> Result<keyring::Entry, String> {
 }
 
 fn gitee_token_marker_path() -> Option<std::path::PathBuf> {
-    user_home_dir().map(|h| h.join(".solomd").join("gitee-token-set"))
+    user_home_dir().map(|h| h.join(".solomd-eejd").join("gitee-token-set"))
 }
 
 fn gitee_write_token_marker() {
@@ -1114,7 +1114,7 @@ fn now_secs() -> i64 {
 // ---------------------------------------------------------------------------
 
 fn proxy_path() -> Option<PathBuf> {
-    user_home_dir().map(|h| h.join(".solomd").join("proxy"))
+    user_home_dir().map(|h| h.join(".solomd-eejd").join("proxy"))
 }
 
 fn read_proxy_url() -> Option<String> {
@@ -1189,7 +1189,7 @@ fn make_proxy_options() -> git2::ProxyOptions<'static> {
 // ---------------------------------------------------------------------------
 
 fn gitea_url_path() -> Option<PathBuf> {
-    user_home_dir().map(|h| h.join(".solomd").join("gitea-url"))
+    user_home_dir().map(|h| h.join(".solomd-eejd").join("gitea-url"))
 }
 
 fn read_gitea_url() -> Option<String> {

@@ -24,7 +24,7 @@ use std::time::UNIX_EPOCH;
 
 use serde::{Deserialize, Serialize};
 
-const DEVICE_ID_FILE: &str = ".solomd-device-id";
+const DEVICE_ID_FILE: &str = ".solomd-eejd-device-id";
 const SESSIONS_DIR: &str = ".solomd";
 
 #[derive(Serialize, Debug, Clone, PartialEq)]

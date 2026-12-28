@@ -81,7 +81,7 @@ pub fn init() {
     if !webview.exists() {
         if let Some(local) = std::env::var_os("LOCALAPPDATA") {
             let old = PathBuf::from(local)
-                .join("app.solomd")
+                .join("app.solomd.eejd")
                 .join("EBWebView")
                 .join("Default")
                 .join("Local Storage");

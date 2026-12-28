@@ -49,7 +49,7 @@ static KEY_CACHE: Lazy<Mutex<HashMap<String, [u8; 32]>>> = Lazy::new(|| Mutex::n
 
 /// Service name used for the OS keychain entry storing the derived key,
 /// keyed per workspace path so users can have different keys per vault.
-const KEYRING_SERVICE: &str = "solomd-encryption-key";
+const KEYRING_SERVICE: &str = "solomd-eejd-encryption-key";
 const ENCRYPTION_CONFIG_FILE: &str = ".solomd/encryption.json";
 const SHADOW_DIR: &str = ".solomd-encrypted";
 /// File committed inside the shadow holding the salt + KDF params, so a
