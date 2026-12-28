@@ -178,9 +178,13 @@ async function fetchFromGiteeDirect(): Promise<{ tag: string; url: string } | nu
   }
 }
 
+// MacPorts owns upgrades: never offer a download. Typed as boolean so the code
+// behind it still type-checks.
+const MACPORTS_BUILD: boolean = true;
+
 export async function checkForUpdate(): Promise<UpdateResult> {
   const current = await getVersion().catch(() => '0.0.0');
-  if (MAS_BUILD) {
+  if (MAS_BUILD || MACPORTS_BUILD) {
     return { current, latest: null, hasUpdate: false, url: '', error: false };
   }
 
@@ -289,6 +293,7 @@ const LS_KEY = 'solomd.update.last-check';
 const CHECK_INTERVAL = 24 * 3600 * 1000; // 24 hours
 
 export async function checkForUpdateOnStartup(): Promise<UpdateResult | null> {
+  if (MACPORTS_BUILD) return null;
   if (MAS_BUILD) return null;
   try {
     const raw = localStorage.getItem(LS_KEY);

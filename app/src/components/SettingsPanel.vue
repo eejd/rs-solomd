@@ -4172,6 +4172,8 @@ function onSelectPdfFont(v: string) {
           <div v-if="appVersion" class="setting-hint" style="margin-top: 0; margin-bottom: 8px; font-weight: 500;">
             {{ isZhLocale ? `当前版本：SoloMD v${appVersion}` : `Current version: SoloMD v${appVersion}` }}
           </div>
+          <!-- MacPorts owns upgrades. -->
+          <template v-if="false">
           <label>
             <input type="checkbox" :checked="settings.autoCheckUpdate" @change="settings.toggleAutoCheckUpdate()" />
             {{ t('settings.autoCheckUpdate') }}
@@ -4193,6 +4195,7 @@ function onSelectPdfFont(v: string) {
               {{ checkingUpdate ? t('settings.checkingUpdate') : t('settings.checkUpdate') }}
             </button>
           </div>
+          </template>
         </section>
 
         <!-- App Store builds send no usage data at all (lib/telemetry.ts), so
