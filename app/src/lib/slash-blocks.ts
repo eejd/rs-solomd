@@ -289,15 +289,6 @@ export const SLASH_BLOCKS: SlashBlock[] = [
     category: 'diagram',
     keywords: ['excalidraw', 'draw', 'diagram', 'sketch', 'flowchart', 'handdrawn', 'canvas'],
   },
-  {
-    id: 'whiteboard',
-    icon: '🖊',
-    label: 'Whiteboard',
-    hint: 'tldraw board',
-    snippet: '```tldraw id="${uuid}" height="520" width=""\n{}\n```\n${cursor}',
-    category: 'diagram',
-    keywords: ['whiteboard', 'tldraw', 'board', 'draw', 'canvas', 'sketch', 'diagram'],
-  },
 
   // -------- Links + media + inline --------
   {

@@ -203,13 +203,6 @@ const MERMAID_TEMPLATES: MermaidTemplate[] = [
     code: '# 核心主题\n## 分支一\n- 子节点 A\n- 子节点 B\n## 分支二\n- 子节点 C',
   },
   {
-    id: 'whiteboard',
-    labelZh: '交互式画板 / 白板 (Whiteboard)',
-    labelEn: 'Interactive Whiteboard (tldraw)',
-    fence: 'tldraw id="board-1" height="420" width=""',
-    code: '{}',
-  },
-  {
     id: 'excalidraw',
     labelZh: 'Excalidraw 绘图 (```excalidraw)',
     labelEn: 'Excalidraw Diagram (```excalidraw)',
