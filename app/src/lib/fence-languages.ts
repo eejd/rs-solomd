@@ -47,13 +47,6 @@ const SPECIAL_FENCES: FenceLanguage[] = [
     keywords: ['diagram', 'flowchart', 'sequence', 'gantt', 'chart', 'class'],
   },
   {
-    name: 'tldraw',
-    aliases: [],
-    hint: 'whiteboard',
-    special: true,
-    keywords: ['whiteboard', 'board', 'draw', 'canvas', 'sketch'],
-  },
-  {
     name: 'plantuml',
     aliases: ['puml'],
     hint: 'UML',

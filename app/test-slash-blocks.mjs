@@ -35,7 +35,6 @@ for (const required of [
   'bullet', 'numbered', 'todo',
   'code', 'quote', 'divider', 'table',
   'math_block', 'math_inline', 'mermaid',
-  'whiteboard',
   'link', 'image',
   'bold', 'italic', 'strikethrough', 'inline_code',
   'frontmatter',

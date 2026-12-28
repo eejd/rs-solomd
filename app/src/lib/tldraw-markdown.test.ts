@@ -45,6 +45,7 @@ import {
   readFenceAttribute,
 } from './tldraw-markdown';
 import { replaceBoardSnapshot } from './tldraw-board';
+import { renderTldrawSnapshotSvg } from './tldraw-markdown';
 
 describe('serialize ↔ parse', () => {
   it('round-trips id / height / width / snapshot', () => {
@@ -125,4 +126,29 @@ describe('replaceBoardSnapshot writeback', () => {
   it('is a no-op for an unknown id when several boards exist (stale-block guard)', () => {
     expect(replaceBoardSnapshot(doc, 'nope', '{"z":9}')).toBe(doc);
   });
+});
+
+describe('static rendering of freehand strokes', () => {
+  // First point as float32 (10, 20, 0.5), then one float16 delta (+5, -2.5, 0).
+  const bytes = new DataView(new ArrayBuffer(18));
+  [10, 20, 0.5].forEach((v, i) => bytes.setFloat32(i * 4, v, true));
+  [0x4500, 0xc100, 0].forEach((v, i) => bytes.setUint16(12 + i * 2, v, true));
+  const path = Buffer.from(bytes.buffer).toString('base64');
+
+  for (const type of ['draw', 'highlight']) {
+    it(`draws a base64 ${type} path, scaled by the shape`, () => {
+      const snapshot = JSON.stringify({
+        store: {
+          'shape:a': {
+            typeName: 'shape',
+            type,
+            x: 100,
+            y: 100,
+            props: { segments: [{ type: 'free', path }], scaleX: 2, scaleY: 1 },
+          },
+        },
+      });
+      expect(renderTldrawSnapshotSvg(snapshot)).toContain('M 120.0 120.0 L 130.0 117.5');
+    });
+  }
 });

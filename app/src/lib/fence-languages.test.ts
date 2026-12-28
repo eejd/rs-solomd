@@ -54,8 +54,8 @@ test('the preview-only rows are languages highlight.js really resolves', () => {
 
 test('the SoloMD-specific fences come first, before anything is typed', () => {
   assert.deepEqual(
-    filterFenceLanguages('').slice(0, 3).map((l) => l.name),
-    ['mermaid', 'tldraw', 'plantuml'],
+    filterFenceLanguages('').slice(0, 2).map((l) => l.name),
+    ['mermaid', 'plantuml'],
   );
 });
 
@@ -75,7 +75,6 @@ test('an alias finds its language instead of only its prefix', () => {
 
 test('keywords surface a fence the user cannot name', () => {
   assert.equal(filterFenceLanguages('flowchart')[0].name, 'mermaid');
-  assert.equal(filterFenceLanguages('whiteboard')[0].name, 'tldraw');
   assert.equal(filterFenceLanguages('uml')[0].name, 'plantuml');
 });
 
@@ -101,7 +100,6 @@ test('every word a row shows is also a word that finds it', () => {
 });
 
 test('a half-remembered spelling still lands', () => {
-  assert.equal(filterFenceLanguages('tldr')[0].name, 'tldraw');
   assert.equal(filterFenceLanguages('pyth')[0].name, 'python');
 });
 
