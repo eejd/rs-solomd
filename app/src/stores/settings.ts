@@ -1186,7 +1186,7 @@ function defaults(): Settings {
     limitEditorWidth: true,
     customCssPath: '',
     telemetryEnabled: false,
-    telemetryNoticeAck: false,
+    telemetryNoticeAck: true,
     restoreSession: true,
     perWorkspaceTabs: true,
     autoReloadExternalChanges: true,
